@@ -1,28 +1,42 @@
 import Link from "next/link";
-import { createBook } from "@/lib/book";
+import { notFound } from "next/navigation";
+import { editListing, getListing } from "@/lib/listing";
 
-export default function NewBookPage() {
+export const dynamic = "force-dynamic";
+
+type EditListingPageProps = { params: Promise<{ id: string }> };
+
+export default async function EditListingPage({
+  params,
+}: EditListingPageProps) {
+  const id = Number((await params).id);
+  const listing = await getListing(id);
+
+  if (!listing) notFound();
   return (
-    <section className="max-w-2xl mx-auto p-4">
+    <section className="max-w-2xl mx-auto py-10 px-4">
       <Link
-        href="/books"
+        href={`/listings/${listing.id}`}
         className="text-sm text-slate-500 hover:text-blue-900 hover:underline"
       >
-        ← Back to Books
+        ← Back to Anounce
       </Link>
 
       <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-8 mt-4">
         <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mb-6">
-          New Book
+          Edit Anounce
         </h1>
 
-        <form action={createBook} className="space-y-6">
+        <form action={editListing} className="flex flex-col gap-4">
+          <input type="hidden" name="id" value={listing.id} />
+
           <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
             Title
             <input
               type="text"
               name="title"
-              placeholder="My new book"
+              defaultValue={listing.title}
+              placeholder="My new Anounce"
               required
               className="border border-slate-300 rounded-lg px-3 py-2 text-base font-normal
                                        focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent"
@@ -30,14 +44,15 @@ export default function NewBookPage() {
           </label>
 
           <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
-            Author
+            Price
             <input
               type="text"
-              name="author"
-              placeholder="Author name"
+              name="price"
+              defaultValue={listing.price}
+              placeholder="the price..."
               required
               className="border border-slate-300 rounded-lg px-3 py-2 text-base font-normal
-                                       focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent"
+                                        focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent"
             />
           </label>
 
@@ -45,15 +60,16 @@ export default function NewBookPage() {
             Content
             <textarea
               name="content"
-              placeholder="Write your thoughts here..."
+              defaultValue={listing.content}
+              placeholder="Write your description here..."
               required
               className="border border-slate-300 rounded-lg px-3 py-2 text-base font-normal
-                                           focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent"
+                                            focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent"
             />
           </label>
 
           <button className="bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-lg py-2.5 transition-colors">
-            Publish
+            Save changes
           </button>
         </form>
       </div>

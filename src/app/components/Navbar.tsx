@@ -12,10 +12,10 @@ export function Navbar() {
 
         <li>
           <Link
-            href="/books"
+            href="/listings"
             className="hover:text-gray-400  hover:bg-gray-100"
           >
-            Books
+            Anounces
           </Link>
         </li>
       </ul>
