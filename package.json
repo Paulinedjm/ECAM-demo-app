@@ -13,11 +13,14 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "drizzle-orm": "^0.41.0",
     "next": "^15.3.2",
     "pg": "^8.14.1",
+    "postcss": "^8.5.35",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",

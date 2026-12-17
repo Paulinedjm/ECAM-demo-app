@@ -62,4 +62,3 @@ jobs:
           labels: ${{ steps.img_meta.outputs.labels }}
           build-args: |
             APP_VERSION=${{ github.sha }}
-          
