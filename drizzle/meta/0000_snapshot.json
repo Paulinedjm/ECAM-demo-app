@@ -1,11 +1,11 @@
 {
-  "id": "7daacda7-74c2-4389-8d3c-17c159fa0039",
+  "id": "c16cfe09-5494-4c05-8402-fd3e753c616e",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.books": {
-      "name": "books",
+    "public.listings": {
+      "name": "listings",
       "schema": "",
       "columns": {
         "id": {
@@ -20,8 +20,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "author": {
-          "name": "author",
+        "price": {
+          "name": "price",
           "type": "text",
           "primaryKey": false,
           "notNull": true
